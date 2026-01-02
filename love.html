@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Floating background hearts */
+    .heart-float {
+      position: absolute;
+      bottom: -20px;
+      font-size: 1.2rem;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      padding: 2rem 1.8rem;
+      max-width: 460px;
+      border-radius: 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff5fa2;
+      font-size: 2.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 1.4rem;
+    }
+
+    /* GRID */
+    .message-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    /* SIMPLE CLICKABLE MESSAGE BOX */
+    .message-box {
+      background: #fff0f7;
+      border-radius: 18px;
+      padding: 1rem 0.8rem;
+      min-height: 90px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(255,95,162,0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .message-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255,95,162,0.35);
+    }
+
+    .icon {
+      font-size: 1.8rem;
+      animation: pulse 1.4s infinite;
+    }
+
+    .message-text {
+      display: none;
+      font-size: 0.75rem;
+      line-height: 1.3;
+      font-weight: 600;
+      color: #ff5fa2;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Iubirea mea 💕</h1>
+    <div class="subtitle">Apasă pe fiecare mesaj 💖</div>
+
+    <div class="message-grid">
+
+      <div class="message-box" onclick="openBox(this)">
+        <div class="icon">❤️</div>
+        <div class="message-text">Te iubesc din tot sufletul meu. Îmi faci viața mai frumoasă, mai liniștită și mai fericită doar prin faptul că exiști în ea.</div>
+      </div>
+
+      <div class="message-box" onclick="openBox(this)">
+        <div class="icon">💗</div>
+        <div class="message-text">Îmi pare sincer rău pentru momentele în care te-am rănit sau nu am fost acolo pentru tine așa cum meritai.</div>
+      </div>
+
+      <div class="message-box" onclick="openBox(this)">
+        <div class="icon">💞</div>
+        <div class="message-text">Niciuna dintre greșelile mele nu vine din lipsă de iubire. Învăț, cresc și încerc să fiu mai bun în fiecare zi pentru tine.</div>
+      </div>
+
+      <div class="message-box" onclick="openBox(this)">
+        <div class="icon">💖</div>
+        <div class="message-text">Ești persoana mea preferată, locul meu sigur și cea pe care vreau să o aleg în fiecare zi.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function openBox(box) {
+      box.querySelector('.icon').style.display = 'none';
+      box.querySelector('.message-text').style.display = 'block';
+      burst();
+    }
+
+    function createHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart-float';
+      h.innerHTML = '❤️';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = 4 + Math.random() * 4 + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 8000);
+    }
+
+    function burst() {
+      for (let i = 0; i < 8; i++) createHeart();
+    }
+
+    setInterval(createHeart, 200);
+  </script>
+</body>
+</html>
